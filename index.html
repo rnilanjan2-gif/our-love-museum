@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Our Love Museum | 5 Years</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Serif+Bengali:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- রাতের তারাময় আকাশ, ফ্লাইং কিস ও স্পার্কল লেয়ার -->
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div id="flying-kiss-layer" aria-hidden="true"></div>
+  <div id="sparkles-layer" aria-hidden="true"></div>
+
+  <!-- ১. ওয়েলকাম গেট স্ক্রিন (মাঝখানে কার্ড + দুপাশে তোমাদের অবতার) -->
+  <section id="welcome-screen" class="welcome-screen">
+
+    <!-- ভয়েস অন/অফ বাটন (শুধু ছেলে ও মেয়ের ডায়ালগ ভয়েস চালু/বন্ধ করার জন্য) -->
+    <button id="voiceToggleBtn" class="welcome-voice-btn needs-tap" type="button" aria-label="Toggle dialogue voice">
+      🔇 ভয়েস অন করো
+    </button>
+
+    <div class="welcome-stage">
+
+      <!-- বাম পাশে: তোমার অবতার -->
+      <div id="boySlot" class="avatar-slot boy-slot" role="button" tabindex="0" aria-label="Call for a flying kiss">
+        <div id="boyBubble" class="speech-bubble boy-bubble" aria-hidden="true">
+          এই যে, একটু কাছে আসো! 😉
+        </div>
+        <div class="blush-glow" aria-hidden="true"></div>
+        <img
+          id="boyAvatarImg"
+          class="avatar-img boy-img"
+          src="boy-avatar.png"
+          alt="Boy 3D avatar"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+
+      <!-- মাঝখানে: মূল ওয়েলকাম কার্ড (আগের মতোই অপরিবর্তিত) -->
+      <div class="welcome-card">
+        <div class="welcome-crown">✨</div>
+        <h1 class="welcome-title">Our Love Museum</h1>
+        <p class="welcome-subtitle">Five Years, Our Beautiful Love Story</p>
+
+        <button id="enterBtn" class="heart-gate-btn" type="button" aria-label="Tap to Open">
+          <span class="heart-glow"></span>
+          <span class="heart-symbol">❤</span>
+          <span class="btn-label">Tap to Open</span>
+        </button>
+
+        <p class="sound-note">সাউন্ড অন রেখে ট্যাপ করো 🎵</p>
+      </div>
+
+      <!-- ডান পাশে: তোমার গার্লফ্রেন্ডের অবতার -->
+      <div id="girlSlot" class="avatar-slot girl-slot" role="button" tabindex="0" aria-label="Send a flying kiss">
+        <div id="girlBubble" class="speech-bubble girl-bubble" aria-hidden="true">
+          উফ! নেও একটা উম্মাহ! 😘
+        </div>
+        <img
+          id="girlAvatarImg"
+          class="avatar-img girl-img"
+          src="girl-avatar.png"
+          alt="Girl 3D avatar"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ২. মূল পেজ (দরজা খুলে ভিডিও + নিচে সিল করা লাভ লেটার) -->
+  <main id="main-screen" class="main-screen hidden">
+
+    <!-- ভিডিও সেকশন -->
+    <section class="hero-section">
+      <h2 class="section-script-title">Five Years, Our Beautiful Love Story</h2>
+      <p class="section-sub-caption">Happy Love Anniversary, My Love</p>
+
+      <div class="museum-frame">
+        <!-- গোল্ডেন ডাবল ডোর অ্যানিমেশন -->
+        <div id="doorOverlay" class="door-overlay" aria-hidden="true">
+          <div class="door door-left">
+            <div class="door-panel"></div>
+          </div>
+          <div class="door door-right">
+            <div class="door-panel"></div>
+          </div>
+          <div class="door-center-heart">❤</div>
+        </div>
+
+        <!-- Love Museum ভিডিও -->
+        <video
+          id="museumVideo"
+          class="museum-video"
+          src="love-museum.mp4"
+          playsinline
+          webkit-playsinline
+          preload="auto"
+        ></video>
+
+        <!-- ভিডিও পজ থাকলে বা অটো-প্লে ব্লক হলে -->
+        <button id="playOverlayBtn" class="play-overlay-btn hidden" type="button" aria-label="Play Video">
+          ▶
+        </button>
+
+        <!-- ভিডিও ফাইল মিসিং থাকলে নোটিশ -->
+        <div id="videoMissingNote" class="video-missing hidden">
+          <code>love-museum.mp4</code> ফাইলটি এই ফোল্ডারে পাওয়া যায়নি।<br />
+          ডাউনলোড করা ভিডিওটি একই ফোল্ডারে এই নামে সেভ করো।
+        </div>
+      </div>
+
+      <!-- ভিডিও কন্ট্রোলস -->
+      <div class="video-controls">
+        <button id="soundToggleBtn" class="control-pill" type="button">🔊 Sound On</button>
+        <button id="replayVideoBtn" class="control-pill" type="button">↻ Replay Video</button>
+      </div>
+
+      <a id="scrollHint" href="#letter-section" class="scroll-hint">
+        <span>নিচে তোমার জন্য একটি চিঠি আছে</span>
+        <span class="down-arrow">↓</span>
+      </a>
+    </section>
+
+    <!-- ৩. সিল করা লাভ লেটার সেকশন -->
+    <section id="letter-section" class="letter-section">
+      <h2 class="section-script-title letter-heading">For You, My Love</h2>
+      <p class="letter-hint">খামের লাল হার্ট সিলে ট্যাপ করো 💌</p>
+
+      <div class="envelope-stage">
+        <div id="envelopeBox" class="envelope-wrapper" role="button" tabindex="0" aria-label="Open sealed love letter">
+          <div class="env-back"></div>
+
+          <!-- খামের ভেতর থেকে হালকা উঁকি দেওয়া কাগজ -->
+          <div class="env-paper-peek">
+            <span class="peek-heart">❤</span>
+            <p class="peek-text">শুভ পাঁচতম...</p>
+          </div>
+
+          <div class="env-front-left"></div>
+          <div class="env-front-right"></div>
+          <div class="env-front-bottom"></div>
+
+          <!-- খামের ওপরের ফ্ল্যাপ -->
+          <div class="env-flap"></div>
+
+          <!-- লাল মোমের হার্ট সিল -->
+          <button id="waxSeal" class="wax-seal" type="button" aria-label="Break wax seal and open letter">
+            <span class="seal-heart">❤</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- খোলা অবস্থায় পুরো উজ্জ্বল চিঠির কার্ড -->
+      <article id="letterCard" class="letter-card" aria-live="polite">
+        <div class="letter-ornament">❦</div>
+        <p class="letter-salutation">আমার প্রিয় ভালোবাসা,</p>
+        <p class="letter-body">
+          শুভ পাঁচতম বিবাহবার্ষিকী আমাদের ভালোবাসা, পাঁচ বছরের সুন্দর স্মৃতি নিয়ে সারাজীবন পাশে থেকো।
+        </p>
+        <div class="letter-hearts">❤️ ✨ ❤️</div>
+        <button id="closeLetterBtn" class="close-letter-btn" type="button">
+          খামে ভরে রাখো
+        </button>
+      </article>
+    </section>
+
+    <footer class="footer-note">Made with ❤️ for our 5 years</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
